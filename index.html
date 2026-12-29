@@ -4,50 +4,125 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="朱恩廷的新媒体作品集。6 年以上光通信行业媒体经验，涵盖内容策划、视频制作、账号运营和直播。">
-  <meta name="theme-color" content="#151612">
+  <meta name="theme-color" content="#000000">
   <title>朱恩廷 · 新媒体运营作品集</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script src="portfolio.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261229">
+  <script src="portfolio.js?v=20261229" defer></script>
 </head>
-<body>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="up-right" viewBox="0 0 24 24">
+        <path d="M5 19 19 5M5 5h14v14"/>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M3 12h17M13 5l7 7-7 7"/>
+      </symbol>
+    </defs>
+  </svg>
   <a class="skip" href="#main">跳到正文</a>
-  <header class="topbar" id="top">
-    <div class="shell topbar-inner">
-      <a class="brand" href="#top" aria-label="朱恩廷，回到首页"><span class="brand-mark" aria-hidden="true"></span> <b>ANTON ZHU</b></a>
-      <nav aria-label="主导航"><a href="#about">介绍</a><a href="#work">作品</a><a href="#videos">视频</a><a href="#experience">经历</a></nav>
-      <a class="nav-contact" href="#contact">联系我 <span aria-hidden="true">↗</span></a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="Anton Zhu 朱恩廷，回到首页">
+        <svg viewBox="0 0 97 38" aria-hidden="true" fill="currentColor">
+          <path fill-rule="evenodd" d="M0 37 25 3h14l9 34H35l-1.4-6.4H18.1L13.9 37Zm23-14h9l-2.2-10.6Z"/>
+          <path d="M45 3h40l-1.8 8.8L62 28.2h19L79 37H51l-2.8-10.8 18-14.4H43Z"/>
+          <path fill="var(--lime)" d="M84.7 27.4H96l-2.1 9.7H82.5Z"/>
+        </svg>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#about" aria-current="location">首页</a>
+        <a href="#work">精选作品</a>
+        <a href="#videos">视频作品</a>
+        <a href="#personal">个人账号</a>
+        <a href="#experience">经历</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-contact" href="#contact">联系我 <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+        <button class="menu-toggle" type="button" aria-label="打开菜单" aria-controls="directory" aria-expanded="false" hidden><span></span><span></span></button>
+      </div>
+      <nav class="directory" id="directory" aria-label="站点目录" hidden>
+        <a href="#about">首页 <small>ABOUT</small></a>
+        <a href="#work">精选作品 <small>PROJECTS</small></a>
+        <a href="#videos">视频作品 <small>VIDEOS</small></a>
+        <a href="#personal">个人账号 <small>CHANNEL</small></a>
+        <a href="#experience">运营经历 <small>EXPERIENCE</small></a>
+        <a href="#contact">联系我 <small>CONTACT</small></a>
+      </nav>
     </div>
   </header>
   <main id="main">
-    <section class="hero shell" id="about" aria-labelledby="hero-title">
-      <div class="hero-art" aria-hidden="true"><div class="hero-image"></div><span class="frame-corner top-left"></span><span class="frame-corner top-right"></span><span class="frame-corner bottom-left"></span><span class="frame-corner bottom-right"></span></div>
-      <div class="hero-content">
-        <p class="eyebrow"><span class="signal"></span> NEW MEDIA PORTFOLIO</p>
-        <h1 id="hero-title">你好，我是<span>朱恩廷<span class="hero-period">.</span></span></h1>
-        <p class="hero-role">新媒体运营 <span>／</span> 内容运营</p>
-        <p class="hero-intro">我有 6 年以上光通信行业媒体经验，负责从选题、拍摄剪辑到分发和复盘，也从零搭建过视频号的内容与运营流程。现在在香港教育大学攻读新媒体与社交媒体硕士。</p>
-        <a class="primary" href="#work">查看作品 <span aria-hidden="true">↓</span></a>
+    <section class="hero" id="about" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-art" aria-hidden="true">
+          <div class="backtype">2026</div>
+          <div class="light light-left"></div>
+          <div class="light light-right"></div>
+          <img class="portrait" src="assets/anton-zhu.webp" alt="" width="1278" height="1230" fetchpriority="high">
+        </div>
+        <div class="hero-content">
+          <h1 id="hero-title" aria-label="朱恩廷 Anton Zhu" lang="en"><span>ANTON</span> <span>ZHU<b>.</b></span></h1>
+          <p class="hero-role">朱恩廷 <span>/</span> 新媒体运营与视频创作</p>
+          <p class="hero-intro">我在光通信行业做了 6 年多内容，<br>拍人物访谈，也做行业解读和展会直播。</p>
+          <div class="hero-actions">
+            <a class="primary" href="#work">查看作品 <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+            <a class="watch" href="#videos"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="none" stroke="currentColor"/><path fill="currentColor" d="M12 9.8 21 15l-9 5.2Z"/></svg>视频作品</a>
+          </div>
+        </div>
+        <aside class="spotlight" aria-label="精选项目快捷入口">
+          <div class="slide-info" aria-live="polite" aria-atomic="true">
+            <div class="counter" aria-hidden="true"><b>01</b><span></span>03</div>
+            <a class="slide-link" href="#icc"><span>ICC 行业报告</span> <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+          </div>
+          <div class="slide-controls" hidden>
+            <button type="button" aria-label="上一个项目"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button type="button" aria-label="下一个项目"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </aside>
       </div>
-      <div class="hero-caption mono" aria-hidden="true"><span>ANTON ZHU</span><span>CONTENT / VIDEO / GROWTH</span></div>
     </section>
 
     <section class="metrics" aria-label="讯石科技账号运营成果">
       <div class="shell metrics-grid">
-        <div><strong>6<span>+</span></strong><p>光通信行业媒体经验（年）</p></div>
-        <div><strong>2万<span>+</span></strong><p>任职期间视频号粉丝</p></div>
-        <div><strong>132万<span>+</span></strong><p>2025 年视频号播放</p></div>
-        <div><strong>585.7<span>%</span></strong><p>2025 年视频号播放同比增长</p></div>
+        <div class="metric">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="21"/><ellipse cx="24" cy="24" rx="10.5" ry="21"/>
+            <path d="M3 24h42M24 3v42M6.7 12Q24 20 41.3 12M6.7 36Q24 28 41.3 36"/>
+          </svg>
+          <div><strong>6<span>+</span> 年</strong><p>光通信行业媒体经验</p></div>
+        </div>
+        <span class="metric-divider" aria-hidden="true"></span>
+        <div class="metric">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24 1v46M1 24h46M12.5 4.1l23 39.8M4.1 12.5l39.8 23M12.5 43.9l23-39.8M4.1 35.5l39.8-23"/>
+          </svg>
+          <div><strong>2 万<span>+</span></strong><p>任职期间视频号粉丝</p></div>
+        </div>
+        <span class="metric-divider" aria-hidden="true"></span>
+        <div class="metric">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="21"/><path d="M18.5 14 34 24 18.5 34Z"/>
+          </svg>
+          <div><strong>132 万<span>+</span></strong><p>2025 年视频号播放量</p></div>
+        </div>
+        <span class="metric-divider" aria-hidden="true"></span>
+        <div class="metric">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M3 40 18 25l7 7 19-21M26 11h18v18M3 26 19 10M3 13l4-4"/>
+          </svg>
+          <div><strong>585.7<span>%</span></strong><p>2025 年播放量同比增长</p></div>
+        </div>
       </div>
     </section>
 
     <section class="section shell" id="work" aria-labelledby="work-title">
       <div class="section-heading">
         <div><p class="eyebrow">SELECTED WORK</p><h2 id="work-title">精选作品<span>.</span></h2></div>
-        <p class="section-description">从行业报告、深度访谈到直播现场，看看我在项目中做了什么，带来了哪些结果。</p>
+        <p class="section-description">在讯石科技，我负责从选题策划、拍摄剪辑到内容分发和数据复盘。</p>
       </div>
       <div class="projects" id="industry-projects">
-        <details class="project report" id="icc" open>
+        <details class="project report" id="icc" data-short-title="ICC 行业报告" open>
           <summary>
             <span class="index mono">01</span><span class="project-name">ICC 光通信行业报告视频化<small>视频制作 <i>·</i> 讯石科技</small></span>
             <span class="project-number"><b>13万</b><small>累计播放</small></span><span class="project-toggle" aria-hidden="true"></span>
@@ -61,7 +136,7 @@
             </div>
           </div>
         </details>
-        <details class="project interview" id="interview">
+        <details class="project interview" id="interview" data-short-title="光电有约">
           <summary>
             <span class="index mono">02</span><span class="project-name">《光电有约》深度访谈<small>视频策划 <i>·</i> 讯石科技</small></span>
             <span class="project-number"><b>52万+</b><small>累计播放</small></span><span class="project-toggle" aria-hidden="true"></span>
@@ -75,7 +150,7 @@
             </div>
           </div>
         </details>
-        <details class="project live" id="ofc">
+        <details class="project live" id="ofc" data-short-title="OFC 展会直播">
           <summary>
             <span class="index mono">03</span><span class="project-name">OFC 展会直播与切片传播<small>直播运营 <i>·</i> 讯石科技</small></span>
             <span class="project-number"><b>12.7万+</b><small>切片播放</small></span><span class="project-toggle" aria-hidden="true"></span>
@@ -257,7 +332,7 @@
       <div class="section-heading"><div><p class="eyebrow">EXPERIENCE</p><h2 id="experience-title">运营经历<span>.</span></h2></div></div>
       <div class="experience-grid">
         <div class="timeline">
-          <article><p class="mono date">2019.11 — 2026.08</p><h3>深圳市讯石科技有限公司</h3><p class="company-role">新媒体运营</p><p>独立运营微信视频号与抖音。2025 年发布 201 条视频，抖音播放 40 万+。每年参与 6–7 次线下展会宣传，2025 年参与筹备、场控和复盘的直播累计 26 场。</p></article>
+          <article><p class="mono date">2019.11 — 2026.08</p><h3>深圳市讯石科技有限公司</h3><p class="company-role">新媒体运营</p><p>从零搭建视频号内容与运营流程，独立运营微信视频号与抖音。2025 年发布 201 条视频，抖音播放 40 万+。每年参与 6–7 次线下展会宣传，2025 年参与筹备、场控和复盘的直播累计 26 场。</p></article>
           <article><p class="mono date">2018.11 — 2019.07</p><h3>深圳市游禧科技有限公司</h3><p class="company-role">广告优化师</p><p>负责抖音、头条、快手等渠道的游戏广告投放，跟踪成本与 ROI，结合投放测试调整预算、渠道和素材方向。</p></article>
         </div>
         <aside class="capabilities" aria-label="教育与技能">
@@ -268,7 +343,7 @@
     </section>
 
     <footer id="contact">
-      <div class="shell footer-inner"><div><p class="eyebrow">CONTACT</p><h2>聊聊工作机会<span>.</span></h2></div><a class="primary" href="mailto:zhuenting01@163.com">发邮件 <span aria-hidden="true">↗</span></a></div>
+      <div class="shell footer-inner"><div><p class="eyebrow">CONTACT</p><h2>聊聊工作机会<span>.</span></h2></div><a class="primary" href="mailto:zhuenting01@163.com">发邮件 <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a></div>
       <div class="shell footer-bottom"><a href="mailto:zhuenting01@163.com">zhuenting01@163.com</a><a href="#top">回到顶部 ↑</a></div>
     </footer>
   </main>
