@@ -221,8 +221,47 @@ p, h1, h2, h3, dl, dd { margin: 0; }
 .case-results dd { color: var(--lime); font-weight: 700; }
 
 .personal-section { background: var(--surface); border-block: 1px solid var(--line); }
+.profile-intro p span { display: inline-block; }
+.profile-links {
+  display: flex; gap: 12px; align-items: center; margin-top: 13px;
+  color: var(--paper); font-weight: 550; line-height: 1.4;
+}
+.profile-arrow {
+  height: 1px; flex: 1; position: relative; margin-inline: 2px 6px;
+  background: var(--lime); color: var(--lime);
+}
+.profile-arrow::after {
+  content: ""; position: absolute; width: 8px; height: 8px; top: 50%; right: 0;
+  border-top: 1px solid; border-right: 1px solid; transform: translateY(-50%) rotate(45deg);
+}
+.profile-link { flex: none; width: clamp(44px, 3.35vw, 50px); border-radius: 25%; }
+.profile-link svg { display: block; width: 100%; transition: transform .4s cubic-bezier(.16,1,.3,1); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .profile-link:hover svg { transform: translateY(-3px) scale(1.06); }
+}
+@media (max-width: 1024px) {
+  #personal .profile-intro { min-width: min(250px, 100%); }
+  .profile-links { gap: 8px; font-size: 13px; }
+}
+@media (max-width: 900px) {
+  #personal .profile-intro { width: min(100%, 345px); }
+  .profile-links { gap: 12px; font-size: 14px; }
+}
 .personal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.personal-card { border: 1px solid var(--line); background: var(--ink); }
+.personal-card { min-width: 0; border: 1px solid var(--line); background: var(--ink); }
+.personal-plate {
+  position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9;
+  background: repeating-linear-gradient(135deg, #ffffff07 0 1px, transparent 1px 6px), #191919;
+  border-bottom: 1px solid var(--line);
+}
+.personal-plate::before, .personal-plate::after {
+  content: ""; position: absolute; inset: 5% 3% auto; height: 10px; pointer-events: none;
+  background: linear-gradient(#868686 0 0) left top / 10px 1px no-repeat,
+              linear-gradient(#868686 0 0) right top / 10px 1px no-repeat;
+  border-inline: 1px solid #868686;
+}
+.personal-plate::after { inset: auto 3% 5%; transform: scaleY(-1); }
+.personal-plate .photo-frame { width: 80%; }
 .personal-copy { display: flex; justify-content: space-between; align-items: start; gap: 14px; padding: 16px 19px 20px; }
 .personal-copy .mono, .personal-views small { color: var(--muted); font-size: 11px; }
 .personal-copy h3 { margin-top: 4px; font-size: clamp(15px, 2vw, 24px); line-height: 1.35; }
