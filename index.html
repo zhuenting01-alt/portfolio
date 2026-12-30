@@ -13,12 +13,12 @@
       window.openingBailout = setTimeout(() => document.documentElement.classList.remove('open-film'), 2100);
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=motion1">
-  <link rel="stylesheet" href="motion.css?v=motion1">
+  <link rel="stylesheet" href="style.css?v=contact1">
+  <link rel="stylesheet" href="motion.css?v=contact1">
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="portfolio.js?v=20261229" defer></script>
-  <script src="motion.js?v=motion1" defer></script>
+  <script src="portfolio.js?v=contact1" defer></script>
+  <script src="motion.js?v=contact1" defer></script>
   <script src="waves.js?v=motion1" defer></script>
 </head>
 <body id="top">
@@ -389,11 +389,35 @@
     </section>
 
     <footer id="contact">
-      <div class="shell footer-inner"><div class="chapter">
+      <div class="shell footer-inner">
+        <div class="chapter">
           <p class="chapter-label"><span class="chapter-id mono">05</span><i></i><span class="crop"><span class="line-content">聊聊工作机会</span></span></p>
           <h2 class="chapter-name" aria-label="聊聊工作机会 Contact" lang="en">CONTACT<b>.</b></h2>
-        </div><a class="primary" href="mailto:zhuenting01@163.com">发邮件 <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a></div>
-      <div class="shell footer-bottom"><a href="mailto:zhuenting01@163.com">zhuenting01@163.com</a><a href="#top">回到顶部 ↑</a></div>
+        </div>
+        <div class="contact-options" role="group" aria-label="复制联系方式">
+          <div class="contact-item">
+            <button type="button" class="contact-chip" data-contact="微信号">
+              <svg viewBox="0 0 32 28" fill="#07d771" fill-rule="evenodd" aria-hidden="true">
+                <path d="M11.6 1C5.4 1 .5 5.1.5 10.2c0 2.8 1.6 5.3 4.1 7l-1 3.7 4.1-2.1c1.7.5 3.3.7 5 .5-.1-.5-.2-1-.2-1.5 0-4.9 4.5-8.9 10.1-8.9C21.8 4.5 17.2 1 11.6 1ZM6.4 7.3a1.4 1.4 0 1 0 2.8 0 1.4 1.4 0 1 0-2.8 0Zm7.6 0a1.4 1.4 0 1 0 2.8 0 1.4 1.4 0 1 0-2.8 0Z"/>
+                <path d="M22.6 10c-5 0-9 3.5-9 7.8s4 7.8 9 7.8c1.1 0 2.2-.2 3.2-.5l3.4 1.8-.9-3.1c2-1.4 3.3-3.6 3.3-6 0-4.3-4-7.8-9-7.8ZM18.3 15.4a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm6.3 0a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Z"/>
+              </svg>
+              <span class="contact-value">ANTONZHU_</span>
+            </button>
+            <span class="copy-status" role="status"></span>
+          </div>
+          <div class="contact-item">
+            <button type="button" class="contact-chip" data-contact="邮箱">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ff9ded" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+                <rect x="1.7" y="4" width="20.6" height="16" rx="2.3"/>
+                <path d="m2.2 5.6 9.8 7 9.8-7"/>
+              </svg>
+              <span class="contact-value">zhuenting01@163.com</span>
+            </button>
+            <span class="copy-status" role="status"></span>
+          </div>
+        </div>
+      </div>
+      <div class="shell footer-bottom"><a href="#top">回到顶部 ↑</a></div>
     </footer>
   </main>
 

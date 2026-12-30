@@ -69,7 +69,6 @@ html.open-film:not(.film-live) .slate-label { visibility: hidden; }
 #contact { --title-size: 14vw; }
 #contact .chapter-name { font-size: min(var(--title-size), 248px); }
 #contact .chapter-label, #contact .chapter-name b, #contact .glyph.dot { color: var(--ink); }
-#contact .primary { min-width: 184px; margin-bottom: 1vw; }
 .section-description { width: min(26vw, 330px); max-width: none; padding-bottom: .55vw; text-wrap: pretty; }
 .section-heading .chapter-name { color: #fff; }
 @media (min-width: 1650px) {
@@ -91,7 +90,6 @@ html.open-film:not(.film-live) .slate-label { visibility: hidden; }
   .chapter-label { font-size: 15px; }
   .slate-label { font-size: 9px; letter-spacing: .05em; }
   #contact { --title-size: 23vw; }
-  #contact .primary { margin: 0; min-width: 150px; }
 }
 
 /* Wrappers keep the hover effect independent of the image reveal. */

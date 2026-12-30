@@ -110,3 +110,43 @@ controls.querySelectorAll("button").forEach((button, i) => {
 });
 projectLink.addEventListener("click", () => { projects[slide].open = true; });
 renderSlide();
+
+async function copyContact(value) {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(value.textContent);
+      return true;
+    } catch {
+      // Embedded browsers may only allow copying a real selection.
+    }
+  }
+  const selection = window.getSelection();
+  if (!selection) return false;
+  selection.selectAllChildren(value);
+  try {
+    if (!document.execCommand("copy")) return false;
+    selection.removeAllRanges();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+let copyTimer;
+let activeStatus;
+document.querySelectorAll(".contact-chip").forEach(button => {
+  const value = button.querySelector(".contact-value");
+  const status = button.nextElementSibling;
+  const label = button.dataset.contact;
+  button.title = "复制" + label;
+  button.setAttribute("aria-label", button.title + " " + value.textContent);
+  button.addEventListener("click", async () => {
+    clearTimeout(copyTimer);
+    if (activeStatus) activeStatus.textContent = "";
+    activeStatus = status;
+    const copied = await copyContact(value);
+    if (activeStatus !== status) return;
+    status.textContent = copied ? label + "已复制" : "请手动复制" + label;
+    copyTimer = setTimeout(() => { status.textContent = ""; }, copied ? 1800 : 4500);
+  });
+});

@@ -169,7 +169,7 @@
         const letters = all('.glyph', title);
         const label = $('.chapter-label', heading);
         const caption = $('.section-description', heading);
-        const cta = $('.primary', heading);
+        const contacts = all('.contact-item', heading);
         const section = heading.closest('section, footer');
         const timing = { started: null };
         chapterTimes.set(section, timing);
@@ -187,8 +187,8 @@
           .fromTo($('.line-content', label), rise, { ...upright, duration: .86 }, .32);
         if (caption) tl.fromTo(caption, { y: 30, clipPath: below },
           { y: 0, clipPath: open, duration: 1.02, ease: standard, clearProps: wipeProps }, .43);
-        if (cta) tl.fromTo(cta, { clipPath: left, x: -46 },
-          { clipPath: open, x: 0, duration: 1.1, ease, clearProps: wipeProps }, .62);
+        if (contacts.length) tl.fromTo(contacts, { clipPath: left, x: -46 },
+          { clipPath: open, x: 0, duration: 1.1, stagger: .14, ease, clearProps: wipeProps }, .62);
         ScrollTrigger.create({
           trigger: heading, start: 'top 94%', once: true,
           onEnter: () => {
