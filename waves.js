@@ -537,7 +537,9 @@ function createWaves(canvas) {
     const frame = now => {
       raf = 0;
       if (document.hidden || !active || player.open || motion.matches) return;
-      if (last && now - last < 1000 / 32) {
+      // Keep the first frames for the opening and reduce background work during fast scroll.
+      const interval = now < scrollUntil || document.documentElement.classList.contains('open-film') ? 64 : 31;
+      if (last && now - last < interval) {
         wake();
         return;
       }
@@ -557,7 +559,7 @@ function createWaves(canvas) {
       const width = canvas.clientWidth;
       const height = canvas.clientHeight;
       if (!width || !height) return;
-      const ratio = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(1800000 / (width * height)));
+      const ratio = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(1350000 / (width * height)));
       if (view.width === width && view.height === height && canvas.width === Math.round(width * ratio)) return;
       s = options(canvas);
       view.width = width;
@@ -640,7 +642,11 @@ window.addEventListener('pointermove', input, { passive: true });
 window.addEventListener('pointerdown', input, { passive: true });
 window.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') clearPointer(); }, { passive: true });
 window.addEventListener('pointercancel', clearPointer);
-window.addEventListener('scroll', clearPointer, { passive: true });
+let scrollUntil = 0;
+window.addEventListener('scroll', () => {
+  scrollUntil = performance.now() + 130;
+  clearPointer();
+}, { passive: true });
 document.documentElement.addEventListener('pointerleave', clearPointer);
 document.addEventListener('visibilitychange', update);
 motion.addEventListener('change', update);

@@ -101,10 +101,10 @@ p, h1, h2, h3, dl, dd { margin: 0; }
   font: 400 var(--type)/.953 Anton, Impact, "Arial Narrow", sans-serif; letter-spacing: -.015em;
   color: #fff; margin-left: -.013em;
 }
-.hero h1 span { display: block; width: max-content; }
+.hero h1 > span { display: block; width: max-content; }
 .hero h1 b { color: var(--lime); font-weight: 400; margin-left: .008em; }
 .hero-role { margin: calc(var(--type) * .108) 0 0; font-weight: 600; font-size: clamp(18px, 1.44vw, 27px); letter-spacing: .02em; }
-.hero-role span { font-weight: 400; color: var(--lime); margin: 0 .38em; }
+.hero-role .line-content > span { font-weight: 400; color: var(--lime); margin: 0 .38em; }
 .hero-intro { max-width: 23em; margin-top: 8px; color: #bfbfbf; font-size: clamp(14px, 1.07vw, 19px); line-height: 1.75; text-wrap: balance; }
 .hero-actions { display: flex; gap: clamp(24px, 2.4vw, 46px); align-items: center; margin-top: clamp(23px, 1.95vw, 36px); }
 .primary, .watch { font-size: clamp(14px, 1.04vw, 18px); }
@@ -276,7 +276,7 @@ footer :focus-visible { outline-color: var(--ink); }
 .video-card { min-width: 0; border: 1px solid var(--line); background: var(--surface); }
 .video-open { display: block; width: 100%; padding: 0; border: 0; text-align: left; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .video-thumbnail { display: block; position: relative; aspect-ratio: 16/9; overflow: hidden; background: #090a08; }
-.video-thumbnail img { width: 100%; height: 100%; object-fit: contain; display: block; transition: opacity .2s; }
+.video-thumbnail img { width: 100%; height: 100%; object-fit: contain; display: block; transition: opacity .4s; }
 .video-play { display: grid; place-items: center; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%; color: var(--ink); background: var(--lime); padding-left: 3px; font-size: 18px; box-shadow: 0 2px 20px #0006; }
 .video-open:hover img { opacity: .75; }
 .video-open:hover .video-play { background: #efffae; }

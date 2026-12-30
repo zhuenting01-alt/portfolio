@@ -7,9 +7,19 @@
   <meta name="theme-color" content="#000000">
   <title>朱恩廷 · 新媒体运营作品集</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261230">
+  <script>
+    if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('open-film');
+      window.openingBailout = setTimeout(() => document.documentElement.classList.remove('open-film'), 2100);
+    }
+  </script>
+  <link rel="stylesheet" href="style.css?v=motion1">
+  <link rel="stylesheet" href="motion.css?v=motion1">
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="portfolio.js?v=20261229" defer></script>
-  <script src="waves.js?v=20261230" defer></script>
+  <script src="motion.js?v=motion1" defer></script>
+  <script src="waves.js?v=motion1" defer></script>
 </head>
 <body id="top">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -22,6 +32,20 @@
       </symbol>
     </defs>
   </svg>
+  <div class="overture" aria-hidden="true">
+    <div class="shutter north"><div class="shutter-ink"></div></div>
+    <div class="shutter south"><div class="shutter-ink"></div></div>
+    <div class="viewfinder">
+      <i></i><i></i><i></i><i></i>
+      <span class="slate-label"><span>ANTON ZHU</span></span>
+      <span class="slate-label"><span>PORTFOLIO &nbsp;/&nbsp; 2026</span></span>
+    </div>
+    <div class="opening-logo"><svg viewBox="0 0 97 38" aria-hidden="true" fill="currentColor">
+          <path fill-rule="evenodd" d="M0 37 25 3h14l9 34H35l-1.4-6.4H18.1L13.9 37Zm23-14h9l-2.2-10.6Z"/>
+          <path d="M45 3h40l-1.8 8.8L62 28.2h19L79 37H51l-2.8-10.8 18-14.4H43Z"/>
+          <path fill="var(--lime)" d="M84.7 27.4H96l-2.1 9.7H82.5Z"/>
+        </svg></div>
+  </div>
   <a class="skip" href="#main">跳到正文</a>
   <header class="topbar">
     <div class="topbar-inner">
@@ -50,6 +74,9 @@
         <a href="#personal">个人账号 <small>CHANNEL</small></a>
         <a href="#experience">运营经历 <small>EXPERIENCE</small></a>
         <a href="#contact">联系我 <small>CONTACT</small></a>
+        <button type="button" class="replay-intro" hidden>重播开场
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M4 10a8.2 8.2 0 1 1 .7 6M4 4v6h6"/></svg>
+        </button>
       </nav>
     </div>
   </header>
@@ -61,12 +88,12 @@
           <div class="backtype">2026</div>
           <div class="light light-left"></div>
           <div class="light light-right"></div>
-          <img class="portrait" src="assets/anton-zhu.webp" alt="" width="1278" height="1230" fetchpriority="high">
+          <div class="photo-stage"><img class="portrait" src="assets/anton-zhu.webp" alt="" width="1278" height="1230" fetchpriority="high"></div>
         </div>
         <div class="hero-content">
-          <h1 id="hero-title" aria-label="朱恩廷 Anton Zhu" lang="en"><span>ANTON</span> <span>ZHU<b>.</b></span></h1>
-          <p class="hero-role">朱恩廷 <span>/</span> 新媒体运营与视频创作</p>
-          <p class="hero-intro">我在光通信行业做了 6 年多内容，<br>拍人物访谈，也做行业解读和展会直播。</p>
+          <h1 id="hero-title" aria-label="朱恩廷 Anton Zhu" lang="en"><span class="name-line">ANTON</span> <span class="name-line">ZHU<b>.</b></span></h1>
+          <p class="hero-role crop"><span class="line-content">朱恩廷 <span>/</span> 新媒体运营与视频创作</span></p>
+          <p class="hero-intro"><span class="crop"><span class="line-content">我在光通信行业做了 6 年多内容，</span></span><span class="crop"><span class="line-content">拍人物访谈，也做行业解读和展会直播。</span></span></p>
           <div class="hero-actions">
             <a class="primary" href="#work">查看作品 <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
             <a class="watch" href="#videos"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="none" stroke="currentColor"/><path fill="currentColor" d="M12 9.8 21 15l-9 5.2Z"/></svg>视频作品</a>
@@ -121,7 +148,10 @@
     <section class="section shell" id="work" aria-labelledby="work-title">
       <canvas class="waves waves-start" data-pattern="1" aria-hidden="true"></canvas>
       <div class="section-heading">
-        <div><p class="eyebrow">SELECTED WORK</p><h2 id="work-title">精选作品<span>.</span></h2></div>
+        <div class="chapter">
+          <p class="chapter-label"><span class="chapter-id mono">01</span><i></i><span class="crop"><span class="line-content">精选作品</span></span></p>
+          <h2 id="work-title" class="chapter-name" aria-label="精选作品 Selected Work" lang="en">SELECTED WORK<b>.</b></h2>
+        </div>
         <p class="section-description">在讯石科技，我负责从选题策划、拍摄剪辑到内容分发和数据复盘。</p>
       </div>
       <div class="projects" id="industry-projects">
@@ -175,7 +205,10 @@
       <canvas class="waves waves-start" data-pattern="0" aria-hidden="true"></canvas>
       <canvas class="waves waves-end" data-pattern="3" aria-hidden="true"></canvas>
       <div class="section-heading">
-        <div><p class="eyebrow">VIDEO PORTFOLIO</p><h2 id="videos-title">视频作品<span>.</span></h2></div>
+        <div class="chapter">
+          <p class="chapter-label"><span class="chapter-id mono">02</span><i></i><span class="crop"><span class="line-content">视频作品</span></span></p>
+          <h2 id="videos-title" class="chapter-name" aria-label="视频作品 Video Portfolio" lang="en">VIDEO PORTFOLIO<b>.</b></h2>
+        </div>
         <p class="section-description">访谈、现场采访、科普与创意影像。点击封面观看完整作品，支持全屏播放。</p>
       </div>
       <div class="video-grid">
@@ -183,7 +216,7 @@
           <article class="video-card">
             <button type="button" class="video-open" data-video="assets/videos/school-interview.mp4" data-title="走进学校访谈" aria-label="播放走进学校访谈，时长 06:05">
               <span class="video-thumbnail">
-                <img src="assets/videos/school-interview.jpg" alt="走进学校访谈视频画面" loading="lazy" width="800" height="450">
+                <span class="video-image"><img src="assets/videos/school-interview.jpg" alt="走进学校访谈视频画面" loading="lazy" width="800" height="450"></span>
                 <span class="video-play" aria-hidden="true">▶</span>
                 <span class="video-duration">06:05</span>
               </span>
@@ -194,7 +227,7 @@
           <article class="video-card">
             <button type="button" class="video-open" data-video="assets/videos/school-lab.mp4" data-title="走进学校实验室" aria-label="播放走进学校实验室，时长 04:07">
               <span class="video-thumbnail">
-                <img src="assets/videos/school-lab.jpg" alt="走进学校实验室视频画面" loading="lazy" width="800" height="450">
+                <span class="video-image"><img src="assets/videos/school-lab.jpg" alt="走进学校实验室视频画面" loading="lazy" width="800" height="450"></span>
                 <span class="video-play" aria-hidden="true">▶</span>
                 <span class="video-duration">04:07</span>
               </span>
@@ -205,7 +238,7 @@
           <article class="video-card">
             <button type="button" class="video-open" data-video="assets/videos/expert-interview.mp4" data-title="专家访谈" aria-label="播放专家访谈，时长 13:35">
               <span class="video-thumbnail">
-                <img src="assets/videos/expert-interview.jpg" alt="专家访谈视频画面" loading="lazy" width="800" height="450">
+                <span class="video-image"><img src="assets/videos/expert-interview.jpg" alt="专家访谈视频画面" loading="lazy" width="800" height="450"></span>
                 <span class="video-play" aria-hidden="true">▶</span>
                 <span class="video-duration">13:35</span>
               </span>
@@ -216,7 +249,7 @@
           <article class="video-card">
             <button type="button" class="video-open" data-video="assets/videos/guest-interview.mp4" data-title="嘉宾访谈" aria-label="播放嘉宾访谈，时长 09:40">
               <span class="video-thumbnail">
-                <img src="assets/videos/guest-interview.jpg" alt="嘉宾访谈视频画面" loading="lazy" width="800" height="450">
+                <span class="video-image"><img src="assets/videos/guest-interview.jpg" alt="嘉宾访谈视频画面" loading="lazy" width="800" height="450"></span>
                 <span class="video-play" aria-hidden="true">▶</span>
                 <span class="video-duration">09:40</span>
               </span>
@@ -227,7 +260,7 @@
           <article class="video-card">
             <button type="button" class="video-open" data-video="assets/videos/innovation-center.mp4" data-title="创新中心采访" aria-label="播放创新中心采访，时长 12:00">
               <span class="video-thumbnail">
-                <img src="assets/videos/innovation-center.jpg" alt="创新中心采访视频画面" loading="lazy" width="800" height="450">
+                <span class="video-image"><img src="assets/videos/innovation-center.jpg" alt="创新中心采访视频画面" loading="lazy" width="800" height="450"></span>
                 <span class="video-play" aria-hidden="true">▶</span>
                 <span class="video-duration">12:00</span>
               </span>
@@ -238,7 +271,7 @@
           <article class="video-card">
             <button type="button" class="video-open" data-video="assets/videos/booth-interview.mp4" data-title="展台采访" aria-label="播放展台采访，时长 01:47">
               <span class="video-thumbnail">
-                <img src="assets/videos/booth-interview.jpg" alt="展台采访视频画面" loading="lazy" width="800" height="450">
+                <span class="video-image"><img src="assets/videos/booth-interview.jpg" alt="展台采访视频画面" loading="lazy" width="800" height="450"></span>
                 <span class="video-play" aria-hidden="true">▶</span>
                 <span class="video-duration">01:47</span>
               </span>
@@ -249,7 +282,7 @@
           <article class="video-card">
             <button type="button" class="video-open" data-video="assets/videos/event-recap.mp4" data-title="活动快剪" aria-label="播放活动快剪，时长 00:46">
               <span class="video-thumbnail">
-                <img src="assets/videos/event-recap.jpg" alt="活动快剪视频画面" loading="lazy" width="800" height="450">
+                <span class="video-image"><img src="assets/videos/event-recap.jpg" alt="活动快剪视频画面" loading="lazy" width="800" height="450"></span>
                 <span class="video-play" aria-hidden="true">▶</span>
                 <span class="video-duration">00:46</span>
               </span>
@@ -260,7 +293,7 @@
           <article class="video-card">
             <button type="button" class="video-open" data-video="assets/videos/conference.mp4" data-title="直播会议" aria-label="播放直播会议，时长 05:03">
               <span class="video-thumbnail">
-                <img src="assets/videos/conference.jpg" alt="直播会议视频画面" loading="lazy" width="800" height="450">
+                <span class="video-image"><img src="assets/videos/conference.jpg" alt="直播会议视频画面" loading="lazy" width="800" height="450"></span>
                 <span class="video-play" aria-hidden="true">▶</span>
                 <span class="video-duration">05:03</span>
               </span>
@@ -271,7 +304,7 @@
           <article class="video-card">
             <button type="button" class="video-open" data-video="assets/videos/science.mp4" data-title="科普视频" aria-label="播放科普视频，时长 01:57">
               <span class="video-thumbnail">
-                <img src="assets/videos/science.jpg" alt="科普视频视频画面" loading="lazy" width="800" height="450">
+                <span class="video-image"><img src="assets/videos/science.jpg" alt="科普视频视频画面" loading="lazy" width="800" height="450"></span>
                 <span class="video-play" aria-hidden="true">▶</span>
                 <span class="video-duration">01:57</span>
               </span>
@@ -282,7 +315,7 @@
           <article class="video-card">
             <button type="button" class="video-open" data-video="assets/videos/news.mp4" data-title="新闻快讯" aria-label="播放新闻快讯，时长 00:32">
               <span class="video-thumbnail">
-                <img src="assets/videos/news.jpg" alt="新闻快讯视频画面" loading="lazy" width="800" height="450">
+                <span class="video-image"><img src="assets/videos/news.jpg" alt="新闻快讯视频画面" loading="lazy" width="800" height="450"></span>
                 <span class="video-play" aria-hidden="true">▶</span>
                 <span class="video-duration">00:32</span>
               </span>
@@ -293,7 +326,7 @@
           <article class="video-card">
             <button type="button" class="video-open" data-video="assets/videos/presenter.mp4" data-title="口播视频" aria-label="播放口播视频，时长 01:16">
               <span class="video-thumbnail">
-                <img src="assets/videos/presenter.jpg" alt="口播视频视频画面" loading="lazy" width="800" height="450">
+                <span class="video-image"><img src="assets/videos/presenter.jpg" alt="口播视频视频画面" loading="lazy" width="800" height="450"></span>
                 <span class="video-play" aria-hidden="true">▶</span>
                 <span class="video-duration">01:16</span>
               </span>
@@ -304,7 +337,7 @@
           <article class="video-card">
             <button type="button" class="video-open" data-video="assets/videos/aigc.mp4" data-title="AIGC视频" aria-label="播放AIGC视频，时长 00:42">
               <span class="video-thumbnail">
-                <img src="assets/videos/aigc.jpg" alt="AIGC视频视频画面" loading="lazy" width="800" height="450">
+                <span class="video-image"><img src="assets/videos/aigc.jpg" alt="AIGC视频视频画面" loading="lazy" width="800" height="450"></span>
                 <span class="video-play" aria-hidden="true">▶</span>
                 <span class="video-duration">00:42</span>
               </span>
@@ -317,16 +350,19 @@
     <section class="personal-section" id="personal" aria-labelledby="personal-title">
       <div class="section shell">
         <div class="section-heading">
-          <div><p class="eyebrow">PERSONAL CHANNEL</p><h2 id="personal-title">安东的成长日记<span>.</span></h2></div>
+          <div class="chapter">
+          <p class="chapter-label"><span class="chapter-id mono">03</span><i></i><span class="crop"><span class="line-content">安东的成长日记</span></span></p>
+          <h2 id="personal-title" class="chapter-name" aria-label="安东的成长日记 Personal Channel" lang="en">PERSONAL CHANNEL<b>.</b></h2>
+        </div>
           <p class="section-description">在抖音和小红书更新香港生活观察与 AI 影像实验，已接到 AI 品牌 asksia 的广告合作。</p>
         </div>
         <div class="personal-grid">
           <article class="personal-card">
-            <img class="personal-screenshot" src="assets/personal-hk.jpg" alt="香港电话卡作品后台数据截图，播放 16.4 万，点赞 3469，评论 221，分享 811" loading="lazy" width="1206" height="718">
+            <div class="photo-frame"><img class="personal-screenshot" src="assets/personal-hk.jpg" alt="香港电话卡作品后台数据截图，播放 16.4 万，点赞 3469，评论 221，分享 811" loading="lazy" width="1206" height="718"></div>
             <div class="personal-copy"><div><p class="mono">抖音 · 生活实测</p><h3>100元挑战香港电话卡</h3></div><p class="personal-views"><b>16.4万</b><small>播放</small></p></div>
           </article>
           <article class="personal-card">
-            <img class="personal-screenshot" src="assets/personal-ai-mv.jpg" alt="用 AI 给新裤子制作 MV 的后台数据截图，播放 13.9 万，点赞 5589，评论 363，分享 2968" loading="lazy" width="1206" height="693">
+            <div class="photo-frame"><img class="personal-screenshot" src="assets/personal-ai-mv.jpg" alt="用 AI 给新裤子制作 MV 的后台数据截图，播放 13.9 万，点赞 5589，评论 363，分享 2968" loading="lazy" width="1206" height="693"></div>
             <div class="personal-copy"><div><p class="mono">抖音 · AI 创作</p><h3>我用AI给新裤子拍了支MV</h3></div><p class="personal-views"><b>13.9万</b><small>播放</small></p></div>
           </article>
         </div>
@@ -336,7 +372,10 @@
     <section class="section shell experience" id="experience" aria-labelledby="experience-title">
       <canvas class="waves waves-start" data-pattern="4" aria-hidden="true"></canvas>
       <canvas class="waves waves-end" data-pattern="5" aria-hidden="true"></canvas>
-      <div class="section-heading"><div><p class="eyebrow">EXPERIENCE</p><h2 id="experience-title">运营经历<span>.</span></h2></div></div>
+      <div class="section-heading"><div class="chapter">
+          <p class="chapter-label"><span class="chapter-id mono">04</span><i></i><span class="crop"><span class="line-content">运营经历</span></span></p>
+          <h2 id="experience-title" class="chapter-name" aria-label="运营经历 Experience" lang="en">EXPERIENCE<b>.</b></h2>
+        </div></div>
       <div class="experience-grid">
         <div class="timeline">
           <article><p class="mono date">2019.11 — 2026.08</p><h3>深圳市讯石科技有限公司</h3><p class="company-role">新媒体运营</p><p>从零搭建视频号内容与运营流程，独立运营微信视频号与抖音。2025 年发布 201 条视频，抖音播放 40 万+。每年参与 6–7 次线下展会宣传，2025 年参与筹备、场控和复盘的直播累计 26 场。</p></article>
@@ -350,7 +389,10 @@
     </section>
 
     <footer id="contact">
-      <div class="shell footer-inner"><div><p class="eyebrow">CONTACT</p><h2>聊聊工作机会<span>.</span></h2></div><a class="primary" href="mailto:zhuenting01@163.com">发邮件 <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a></div>
+      <div class="shell footer-inner"><div class="chapter">
+          <p class="chapter-label"><span class="chapter-id mono">05</span><i></i><span class="crop"><span class="line-content">聊聊工作机会</span></span></p>
+          <h2 class="chapter-name" aria-label="聊聊工作机会 Contact" lang="en">CONTACT<b>.</b></h2>
+        </div><a class="primary" href="mailto:zhuenting01@163.com">发邮件 <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a></div>
       <div class="shell footer-bottom"><a href="mailto:zhuenting01@163.com">zhuenting01@163.com</a><a href="#top">回到顶部 ↑</a></div>
     </footer>
   </main>
